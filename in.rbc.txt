@@ -1,0 +1,21 @@
+units lj
+atom_style full
+read_data rbc.data
+
+pair_style soft 1.0 1.0
+pair_coeff * *
+
+bond_style fene
+bond_coeff 1 30.0 1.0 1.5
+
+angle_style cosine/squared
+angle_coeff 1 20.0 60.0
+
+neighbor 0.3 bin
+neigh_modify every 1 delay 0
+
+fix 1 all langevin 1.0 1.0 0.5 12345
+fix 2 all nve
+
+thermo 100
+dump 1 all atom 100 dump.rbc.lammpstrj
