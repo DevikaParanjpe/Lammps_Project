@@ -1,0 +1,99 @@
+LAMMPS (22 Jul 2025 - Update 1)
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread.
+  using 1 OpenMP thread(s) per MPI task
+Loaded 1 plugins from C:\Users\DEVIKA\AppData\Local\LAMMPS 64-bit 22Jul2025\plugins
+units lj
+atom_style molecular
+read_data one_rbc.data
+Reading data file ...
+  orthogonal box = (-4.91 -4.91 -1.5309211) to (4.91 4.91 1.5309211)
+  1 by 1 by 1 MPI processor grid
+WARNING: Atom style in data file angle differs from currently defined atom style molecular (src/read_data.cpp:727)
+  reading atoms ...
+  3540 atoms
+  scanning bonds ...
+  4 = max bonds/atom
+  scanning angles ...
+  15 = max angles/atom
+  orthogonal box = (-4.91 -4.91 -1.5309211) to (4.91 4.91 1.5309211)
+  1 by 1 by 1 MPI processor grid
+  reading bonds ...
+  10500 bonds
+  reading angles ...
+  52020 angles
+Finding 1-2 1-3 1-4 neighbors ...
+  special bond factors lj:    0        0        0       
+  special bond factors coul:  0        0        0       
+     6 = max # of 1-2 neighbors
+    30 = max # of 1-3 neighbors
+   180 = max # of 1-4 neighbors
+    36 = max # of special neighbors
+  special bonds CPU = 0.027 seconds
+  read_data CPU = 0.396 seconds
+pair_style soft 1.0
+pair_coeff * * 1.0
+bond_style harmonic
+bond_coeff 1 30.0 1.0
+angle_style cosine/squared
+angle_coeff 1 20.0 60.0
+fix 1 all langevin 1.0 1.0 0.5 12345
+fix 2 all nve
+thermo 100
+dump 1 all atom 100 dump.rbc.lammpstrj
+minimize 1e-6 1e-8 1000 10000
+Generated 0 of 0 mixed pair_coeff terms from geometric mixing rule
+WARNING: Communication cutoff 1.3 is shorter than a bond length based estimate of 1.8. This may lead to errors. (src/comm.cpp:743)
+Neighbor list info ...
+  update: every = 1 steps, delay = 0 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 1.3
+  ghost atom cutoff = 1.3
+  binsize = 0.65, bins = 16 16 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair soft, perpetual
+      attributes: half, newton on
+      pair build: half/bin/newton
+      stencil: half/bin/3d
+      bin: standard
+WARNING: Communication cutoff 1.3 is shorter than a bond length based estimate of 1.8. This may lead to errors. (src/comm.cpp:743)
+Per MPI rank memory allocation (min/avg/max) = 17.71 | 17.71 | 17.71 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0              77.393075      nan            nan            nan          
+         1   0              77.393075      nan            nan            nan          
+Loop time of 47.5714 on 1 procs for 1 steps with 3540 atoms
+
+98.8% CPU use with 1 MPI tasks x 1 OpenMP threads
+
+Minimization stats:
+  Stopping criterion = linesearch alpha is zero
+  Energy initial, next-to-last, final = 
+    -nan               -nan               -nan              
+  Force two-norm initial, final = -nan -nan
+  Force max component initial, final = 939.77793 939.77793
+  Final line search alpha, max atom move = 0 0
+  Iterations, force evaluations = 1 1063
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 43.052     | 43.052     | 43.052     |   0.0 | 90.50
+Bond    | 4.413      | 4.413      | 4.413      |   0.0 |  9.28
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.027438   | 0.027438   | 0.027438   |   0.0 |  0.06
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.07951    |            |       |  0.17
+
+Nlocal:           3540 ave        3540 max        3540 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2796 ave        2796 max        2796 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:         857760 ave      857760 max      857760 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 857760
+Ave neighs/atom = 242.30508
+Ave special neighs/atom = 35.050847
+Neighbor list builds = 0
+Dangerous builds = 0
+Total wall time: 0:00:50
